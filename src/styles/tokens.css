@@ -1,0 +1,72 @@
+/* Hallmark · shape: ruled-journal index · genre: editorial · theme: custom · job: book · idea: "Розклад замість гасел: школа говорить годинами, класами й місцями за партою, кожен блок — розлінована сторінка журналу з червоними полями" · vibe: "теплий папір, чорнило, точний шкільний розклад"
+ * paper: #F6F3EA · accent: #C8004A · display: Alegreya · body: IBM Plex Sans · hero: великий H1 і рядок фактів як рядок розкладу ліворуч, лінійний план класу з 15 парт на білому аркуші праворуч · nav: logo-left anchors + phone + one CTA, mobile bottom bar · footer: ink sheet, three columns · imagery: none · signature: червона вертикальна лінія полів крізь сторінку з номерами розділів курсивом
+ * axes: warm-paper/book-serif/margin-red · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (немає фото клієнта), замість фото — план класу і лінія дня одним штрихом */
+/* Hallmark · waive 59 · --section-gap 104px на desktop · затверджена дизайн-система concept.md («між блоками 104 px desktop»); ритм тримають лінії журналу і зміна щільності, а не порожнеча */
+/* Hallmark · answer 63 · «»: це українські лапки в назві школи, а не стрілка; бренд у футері більше не посилання */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour roles */
+  --c-paper: #F6F3EA;
+  --c-sheet: #FFFFFF;
+  --c-ink: #1D2419;
+  --c-muted: #586052;
+  --c-rule: #D8D2C2;
+  --c-rule-strong: #8C8571;
+  --c-primary: #2E5A0C;
+  --c-primary-hover: #234608;
+  --c-margin: #C8004A;
+  --c-paper-dim: #CFCBBF;   /* secondary text on ink */
+  --c-ink-line: #3A4434;    /* rules on ink */
+
+  /* base aliases (used by global.css of the demo base) */
+  --color-bg: var(--c-paper);
+  --color-text: var(--c-ink);
+  --color-accent: var(--c-margin);
+
+  /* type */
+  --font-display: "Alegreya", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-sm: 0.9375rem;   /* 15 */
+  --fs-base: 1.0625rem; /* 17 */
+  --fs-md: 1.3125rem;   /* 21 */
+  --fs-lg: 1.6875rem;   /* 27 */
+  --fs-xl: 2.0625rem;   /* 33 */
+  --fs-2xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);  /* 36 → 52 */
+  --fs-h1: clamp(2.75rem, 1.7rem + 4.2vw, 5rem);      /* 44 → 80 */
+  --lh-text: 1.55;
+  --lh-head: 1.08;
+
+  /* space (4/8 scale) */
+  --s-1: 0.5rem;  /* 8 */
+  --s-2: 1rem;    /* 16 */
+  --s-3: 1.5rem;  /* 24 */
+  --s-4: 2.5rem;  /* 40 */
+  --s-5: 4rem;    /* 64 */
+  --s-6: 6.5rem;  /* 104 */
+  --section-gap: var(--s-5);
+
+  /* layout */
+  --space: 1.25rem;          /* page side padding (20 mobile) */
+  --container: 1240px;
+  --margin-col: 0px;         /* journal margin column, desktop only */
+  --header-h: 64px;
+  --bar-h: 56px;
+  --stroke: 1.5px;
+  --radius: 4px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 180ms;
+}
+
+@media (min-width: 768px) {
+  :root { --space: 1.5rem; --section-gap: 5.5rem; }
+}
+@media (min-width: 1024px) {
+  :root { --margin-col: 9.5rem; --header-h: 76px; --section-gap: var(--s-6); }
+}
+@media (min-width: 1280px) {
+  :root { --margin-col: 11rem; }
+}

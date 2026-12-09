@@ -1,0 +1,74 @@
+---
+import { dayParts } from "../data/school";
+---
+<section id="day" class="section day" data-rec="R-003">
+  <div class="day__band">
+    <div class="container sheet">
+      <p class="margin-note" aria-hidden="true"><b>02</b>День</p>
+      <div class="section-head">
+        <h2>Один день у школі</h2>
+        <p class="lead">Школа повного дня: дитина приходить зранку і йде додому ввечері, коли все зроблено.</p>
+      </div>
+
+      <div class="tl" data-reveal>
+        <p class="tl__t tl__t--start tnum"><span class="visually-hidden">Початок дня: </span>9:00</p>
+        <div class="tl__body">
+          <span class="tl__line" aria-hidden="true"></span>
+          <ol class="tl__parts">
+            {dayParts.map((p) => (
+              <li>
+                <h3>{p.name}</h3>
+                <p>{p.note}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p class="tl__t tl__t--end tnum"><span class="visually-hidden">Кінець дня: </span>18:00</p>
+      </div>
+      <p class="day__note">Точний розклад уроків і гуртків для класу вашої дитини розповімо під час дзвінка.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .day__band { background: var(--c-sheet); border-block: 1px solid var(--c-rule); padding-block: var(--s-5); }
+  .day { position: relative; z-index: 1; }
+
+  .tl { display: grid; gap: var(--s-2); }
+  .tl__t { font: 600 var(--fs-2xl)/1 var(--font-body); letter-spacing: -0.02em; }
+  .tl__t--end { color: var(--c-primary); }
+  .tl__body { position: relative; padding-left: 2.25rem; }
+  .tl__line {
+    position: absolute; left: .5rem; top: 0; bottom: 0; width: var(--stroke); background: var(--c-ink);
+    transform-origin: top;
+  }
+  .tl__parts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+  .tl__parts li { position: relative; }
+  .tl__parts li::before {
+    content: ""; position: absolute; left: calc(-2.25rem + .5rem - 6px + .75px); top: .45rem;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--c-sheet); border: var(--stroke) solid var(--c-ink);
+  }
+  .tl__parts h3 { font-size: var(--fs-lg); }
+  .tl__parts p { color: var(--c-muted); margin-top: .2rem; }
+  .day__note { margin-top: var(--s-4); font-size: var(--fs-sm); color: var(--c-muted); }
+
+  :global(.js) .tl[data-reveal]:not(:global(.is-visible)) { opacity: 1; transform: none; }
+  :global(.js) .tl[data-reveal]:not(:global(.is-visible)) .tl__line { transform: scaleY(0); }
+  .tl__line { transition: transform 600ms var(--ease-out) 150ms; }
+
+  @media (min-width: 900px) {
+    .day__band { padding-block: var(--s-6); }
+    .tl { grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; column-gap: var(--s-3); }
+    .tl__body { padding-left: 0; padding-top: 2.5rem; }
+    .tl__t { margin-top: calc(1.6rem - .5em); }
+    .tl__line { left: 0; right: 0; top: 1.6rem; bottom: auto; width: auto; height: var(--stroke); transform-origin: left; }
+    .tl__parts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+    .tl__parts li { padding-right: var(--s-1); }
+    .tl__parts li::before { left: 0; top: calc(-2.5rem + 1.6rem - 6px + .75px); }
+    :global(.js) .tl[data-reveal]:not(:global(.is-visible)) .tl__line { transform: scaleX(0); }
+    .tl__line { transition-duration: 900ms; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .tl[data-reveal]:not(:global(.is-visible)) .tl__line { transform: none; }
+  }
+</style>

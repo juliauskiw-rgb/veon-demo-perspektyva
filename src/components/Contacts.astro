@@ -1,0 +1,86 @@
+---
+import { school } from "../data/school";
+import PhoneIcon from "./PhoneIcon.astro";
+const formNote = "Онлайн-заявка з’явиться в повній версії сайту";
+---
+<section id="contacts" class="section contacts">
+  <div class="container sheet">
+    <p class="margin-note" aria-hidden="true"><b>07</b>Контакти</p>
+    <div class="ct">
+      <div class="ct__info">
+        <div class="section-head">
+          <h2>Приходьте знайомитися</h2>
+          <p class="lead">Зателефонуйте, і ми домовимося про день, коли ви з дитиною зможете побачити школу.</p>
+        </div>
+        <a class="ct__phone tnum" href={school.phoneHref}>{school.phone}</a>
+        <dl class="ct__list">
+          <div><dt>Адреса</dt><dd>м. {school.city}, {school.street}<br /><a class="link" href={school.mapHref} target="_blank" rel="noopener">Відкрити на карті</a></dd></div>
+          <div><dt>Шкільний день</dt><dd class="tnum">9:00–18:00</dd></div>
+          <div><dt>E-mail</dt><dd><a class="link" href={school.emailHref}>{school.email}</a></dd></div>
+          <div><dt>Соцмережі</dt><dd class="ct__social" data-rec="S-R011, S-R012"><a class="link" href={school.instagram} target="_blank" rel="noopener">Instagram</a><a class="link" href={school.facebook} target="_blank" rel="noopener">Facebook</a></dd></div>
+        </dl>
+      </div>
+
+      <div class="ct__form" role="group" aria-labelledby="ct-form-title">
+        <h3 id="ct-form-title">Заявка на знайомство</h3>
+        <div class="field">
+          <label for="f-name">Ім’я</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" disabled />
+        </div>
+        <div class="field">
+          <label for="f-phone">Телефон</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" disabled />
+        </div>
+        <div class="field">
+          <label for="f-grade">Клас дитини</label>
+          <input id="f-grade" name="grade" type="text" disabled />
+        </div>
+        <div class="ct__submit">
+          <span class="future-link btn ct__send" role="link" aria-disabled="true" tabindex="0" aria-describedby="ct-send-note">
+            Надіслати заявку
+            <span class="future-link__note" aria-hidden="true">{formNote}</span>
+          </span>
+          <p id="ct-send-note" class="ct__note">{formNote}. Поки що — телефоном:</p>
+          <a class="btn btn--primary" href={school.phoneHref}><PhoneIcon />Подзвонити</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacts { padding-bottom: var(--section-gap); }
+  .ct { display: grid; gap: var(--s-5); }
+  .ct__phone {
+    display: inline-block; font: 600 var(--fs-xl)/1.1 var(--font-body); letter-spacing: -0.01em;
+    color: var(--c-primary); text-decoration: none; border-bottom: var(--stroke) solid currentColor; padding-bottom: .2rem;
+    transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  .ct__phone:hover { color: var(--c-primary-hover); border-bottom-width: 3px; }
+  .ct__list { margin: var(--s-4) 0 0; border-top: var(--stroke) solid var(--c-ink); }
+  .ct__list > div { display: grid; grid-template-columns: 1fr; gap: .25rem; padding: var(--s-2) 0; border-bottom: 1px solid var(--c-rule); }
+  .ct__list dt { font-size: var(--fs-sm); color: var(--c-muted); }
+  .ct__list dd { margin: 0; font-weight: 500; }
+  .ct__social { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .ct__list .link { display: inline-block; padding-block: .3rem; }
+
+  .ct__form { background: var(--c-sheet); border: 1px solid var(--c-rule); padding: var(--s-3); display: grid; gap: var(--s-3); align-content: start; }
+  .ct__form h3 { font-size: var(--fs-lg); }
+  .field { display: grid; gap: .4rem; }
+  .field label { font-size: var(--fs-sm); font-weight: 600; }
+  .field input {
+    height: 48px; padding: 0 .9rem; font: inherit; color: var(--c-ink);
+    background: var(--c-paper); border: 1px solid var(--c-rule-strong); border-radius: var(--radius);
+  }
+  .field input:disabled { cursor: not-allowed; }
+  .ct__submit { display: grid; gap: var(--s-2); justify-items: start; padding-top: var(--s-1); }
+  .ct__send { border: var(--stroke) dashed var(--c-rule-strong); color: var(--c-muted); text-decoration: none; background: transparent; cursor: not-allowed; }
+  .ct__send :global(.future-link__note) { white-space: normal; width: max-content; max-width: 16rem; text-align: center; }
+  .ct__note { font-size: var(--fs-sm); color: var(--c-muted); }
+
+  @media (min-width: 1024px) {
+    .ct { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-5); align-items: start; }
+    .ct__list > div { grid-template-columns: 9rem 1fr; gap: var(--s-2); }
+    .ct__form { padding: var(--s-4); }
+  }
+</style>

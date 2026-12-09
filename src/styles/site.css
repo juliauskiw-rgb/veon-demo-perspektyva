@@ -1,0 +1,100 @@
+/* Школа «Перспектива» — shared primitives: journal sheet with margin column, headings, buttons, links.
+   Every value comes from tokens.css. */
+html { overflow-x: clip; scrollbar-color: var(--c-rule-strong) var(--c-paper); }
+body { overflow-x: clip; }
+body { font-size: var(--fs-base); line-height: var(--lh-text); font-feature-settings: "kern"; }
+body.has-bar { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 1024px) { body.has-bar { padding-bottom: 0; } }
+
+::selection { background: var(--c-primary); color: var(--c-paper); }
+:focus-visible { outline: 2px solid var(--c-margin); outline-offset: 2px; }
+.skip-link { background: var(--c-ink); color: var(--c-paper); font-weight: 600; border-radius: var(--radius); }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: var(--lh-head); margin: 0; letter-spacing: -0.01em; color: var(--c-ink); }
+p { margin: 0; }
+.tnum { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---- the journal: margin column + red margin line (signature) ---- */
+main { position: relative; }
+@media (min-width: 1024px) {
+  main::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: calc((100% - min(100% - 2 * var(--space), var(--container))) / 2 + var(--margin-col) + var(--s-4) / 2);
+    width: var(--stroke);
+    background: var(--c-margin);
+    opacity: .85;
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+.sheet { position: relative; z-index: 1; }
+@media (min-width: 1024px) {
+  .sheet { display: grid; grid-template-columns: var(--margin-col) minmax(0, 1fr); column-gap: var(--s-4); }
+  .sheet > :not(.margin-note) { grid-column: 2; }
+}
+
+.section { padding-top: var(--section-gap); }
+
+/* margin note: «01 Класи» */
+.margin-note {
+  display: flex; align-items: center; gap: .6rem;
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-display); font-style: italic; font-weight: 500;
+  font-size: var(--fs-sm); color: var(--c-muted); line-height: 1.2;
+}
+.margin-note::before { content: ""; width: 1.5rem; height: var(--stroke); background: var(--c-margin); flex: none; }
+.margin-note b { font-weight: 500; color: var(--c-margin); font-size: var(--fs-md); }
+@media (min-width: 1024px) {
+  .margin-note {
+    grid-column: 1; grid-row: 1 / span 20; align-self: start;
+    flex-direction: column; align-items: flex-end; gap: .15rem; text-align: right;
+    position: sticky; top: calc(var(--header-h) + var(--s-3));
+    margin: .35rem 0 0;
+  }
+  .margin-note::before { display: none; }
+  .margin-note b { font-size: var(--fs-lg); line-height: 1; }
+}
+
+.section-head { display: grid; gap: var(--s-2); margin-bottom: var(--s-4); max-width: 46rem; }
+.section-head h2 { font-size: var(--fs-2xl); }
+.lead { font-size: var(--fs-md); color: var(--c-muted); line-height: 1.45; max-width: 38em; }
+
+/* ---- buttons and links ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  min-height: 48px; padding: 0 1.4rem;
+  font: 600 var(--fs-base)/1.1 var(--font-body);
+  text-decoration: none; border-radius: var(--radius);
+  border: var(--stroke) solid transparent;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  cursor: pointer; white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn--primary { background: var(--c-primary); color: var(--c-paper); }
+.btn--primary:hover { background: var(--c-primary-hover); }
+.btn--line { border-color: var(--c-ink); color: var(--c-ink); background: transparent; }
+.btn--line:hover { background: var(--c-ink); color: var(--c-paper); }
+
+.link {
+  color: var(--c-primary); font-weight: 500;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
+  transition: text-decoration-thickness var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.link:hover { text-decoration-thickness: 2px; color: var(--c-primary-hover); }
+
+/* FutureLink restyle: quiet, part of the design, with a «Розділ у розробці» note */
+.future-link {
+  color: var(--c-muted); text-decoration: underline dotted var(--c-rule-strong); text-underline-offset: .25em;
+  border-radius: 2px;
+}
+.future-link__note[aria-hidden="true"] { font-family: var(--font-body); font-weight: 500; font-style: normal; background: var(--c-ink); color: var(--c-paper); }
+
+/* reveal hook: gentle rise for the few blocks that use it */
+.js [data-reveal]:not(.is-visible) { transform: translateY(16px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+}

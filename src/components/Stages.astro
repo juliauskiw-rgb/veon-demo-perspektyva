@@ -1,0 +1,60 @@
+---
+import { stages, futureNote } from "../data/school";
+import FutureLink from "./FutureLink.astro";
+---
+<section id="stages" class="section" data-rec="R-004">
+  <div class="container sheet">
+    <p class="margin-note" aria-hidden="true"><b>01</b>Класи</p>
+    <div class="section-head">
+      <h2>Класи за ступенями</h2>
+      <p class="lead">Від молодшої школи до атестата: одна школа, той самий малий клас і повний день.</p>
+    </div>
+
+    <ol class="journal">
+      <li class="journal__head" aria-hidden="true"><span>№</span><span>Ступінь</span><span>Що важливо батькам</span></li>
+      {stages.map((s, i) => (
+        <li class="journal__row">
+          <span class="journal__n tnum" aria-hidden="true">{i + 1}</span>
+          <h3>{s.name}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="stages__more">Програми кожного класу: <FutureLink note={futureNote}>Програми класів</FutureLink></p>
+  </div>
+</section>
+
+<style>
+  .journal { list-style: none; margin: 0; padding: 0; border-top: var(--stroke) solid var(--c-ink); }
+  .journal__head { display: none; }
+  .journal__row {
+    position: relative; display: grid; grid-template-columns: 2rem 1fr; column-gap: var(--s-2); row-gap: .4rem;
+    padding: var(--s-3) 0; border-bottom: 1px solid var(--c-rule);
+  }
+  .journal__row h3 { font-size: var(--fs-lg); }
+  .journal__row p { grid-column: 2; color: var(--c-muted); max-width: 36em; }
+  .journal__n { font: italic 500 var(--fs-lg)/1.08 var(--font-display); color: var(--c-muted); }
+
+  /* red margin mark on the row under the cursor */
+  .journal__row::before {
+    content: ""; position: absolute; top: calc(var(--s-3) + .55rem); left: calc(-1 * var(--space)); width: calc(var(--space) - .4rem); height: var(--stroke);
+    background: var(--c-margin); transform: scaleX(0); transform-origin: right; transition: transform 200ms var(--ease-out);
+  }
+  .journal__row:hover::before, .journal__row:active::before { transform: scaleX(1); }
+  .journal__row:hover .journal__n { color: var(--c-margin); }
+
+  .stages__more { margin-top: var(--s-3); font-size: var(--fs-sm); color: var(--c-muted); }
+
+  @media (min-width: 768px) {
+    .journal__head, .journal__row { display: grid; grid-template-columns: 3rem minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-4); }
+    .journal__head { padding: .6rem 0; border-bottom: 1px solid var(--c-rule-strong); font-size: var(--fs-sm); color: var(--c-muted); }
+    .journal__row { padding: var(--s-4) 0; align-items: baseline; }
+    .journal__row p { grid-column: auto; font-size: var(--fs-base); }
+    .journal__row h3 { font-size: var(--fs-xl); }
+    .journal__row::before { top: calc(var(--s-4) + .8rem); }
+  }
+  @media (min-width: 1024px) {
+    .journal__row::before { left: calc(-1 * var(--s-4) / 2 - 1.75rem); width: 1.75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .journal__row::before { transition: none; } }
+</style>

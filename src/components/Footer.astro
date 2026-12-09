@@ -1,0 +1,60 @@
+---
+import { school, nav, futurePages, futureNote } from "../data/school";
+import FutureLink from "./FutureLink.astro";
+import Logo from "./Logo.astro";
+const year = new Date().getFullYear();
+---
+<footer class="ft">
+  <div class="container ft__in">
+    <div class="ft__school">
+      <div class="ft__brand">
+        <span class="ft__logo"><Logo size={64} /></span>
+        <span class="ft__name">Школа «Перспектива»</span>
+      </div>
+      <p class="ft__legal">{school.legalName}. Працює у Львові з {school.founded} року.</p>
+    </div>
+    <div>
+      <h2 class="ft__h">Контакти</h2>
+      <ul class="ft__list">
+        <li><a class="tnum" href={school.phoneHref}>{school.phone}</a></li>
+        <li><a href={school.emailHref}>{school.email}</a></li>
+        <li><a href={school.mapHref} target="_blank" rel="noopener">м. {school.city}, {school.street}</a></li>
+        <li class="ft__social" data-rec="S-R011"><a href={school.instagram} target="_blank" rel="noopener">Instagram</a><a href={school.facebook} target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="ft__h">Розділи</h2>
+      <ul class="ft__list ft__cols">
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        {futurePages.map((p) => <li><FutureLink note={futureNote} class="ft__future">{p}</FutureLink></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container ft__bottom">
+    <p>© {year} Школа «Перспектива», Львів</p>
+  </div>
+</footer>
+
+<style>
+  .ft { background: var(--c-ink); color: var(--c-paper); padding-top: var(--s-5); position: relative; z-index: 3; }
+  .ft__in { display: grid; gap: var(--s-4); padding-bottom: var(--s-5); }
+  .ft a { color: var(--c-paper); text-decoration: none; }
+  .ft a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .ft__brand { display: inline-flex; align-items: center; gap: var(--s-2); }
+  .ft__logo { display: block; background: var(--c-sheet); border-radius: 50%; padding: 4px; }
+  .ft__logo :global(img) { width: 56px; height: 56px; border-radius: 50%; }
+  .ft__name { font: 800 var(--fs-lg)/1.1 var(--font-display); }
+  .ft__legal { margin-top: var(--s-2); font-size: var(--fs-sm); color: var(--c-paper-dim); max-width: 26em; }
+  .ft__h { font: italic 500 var(--fs-md)/1.2 var(--font-display); color: var(--c-paper-dim); margin-bottom: var(--s-2); letter-spacing: 0; }
+  .ft__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+  .ft__list a, .ft__list :global(.future-link) { white-space: nowrap; display: inline-flex; align-items: center; min-height: 40px; }
+  .ft__social { display: flex; gap: var(--s-3); }
+  .ft__cols { grid-template-columns: 1fr 1fr; column-gap: var(--s-3); }
+  .ft :global(.ft__future) { color: var(--c-paper-dim); text-decoration-color: var(--c-rule-strong); }
+  .ft :global(.ft__future .future-link__note) { background: var(--c-paper); color: var(--c-ink); top: auto; bottom: calc(100% + .25rem); }
+  .ft__bottom { border-top: 1px solid var(--c-ink-line); padding-block: var(--s-3) calc(var(--s-3) + var(--bar-h) + env(safe-area-inset-bottom, 0px)); font-size: var(--fs-sm); color: var(--c-paper-dim); }
+  @media (min-width: 900px) {
+    .ft__in { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); gap: var(--s-5); }
+  }
+  @media (min-width: 1024px) { .ft__bottom { padding-bottom: var(--s-3); } }
+</style>

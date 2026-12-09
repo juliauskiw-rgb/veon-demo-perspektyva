@@ -1,0 +1,71 @@
+---
+import { courses, school } from "../data/school";
+import PhoneIcon from "./PhoneIcon.astro";
+---
+<section id="courses" class="section" data-rec="R-005">
+  <div class="container sheet">
+    <p class="margin-note" aria-hidden="true"><b>04</b>Заняття</p>
+    <div class="section-head">
+      <h2>Розвиваючі заняття</h2>
+      <p class="lead">Шість курсів понад шкільну програму. Розгорніть рядок, щоб прочитати про курс.</p>
+    </div>
+    <ul class="cs">
+      {courses.map((c, i) => (
+        <li>
+          <details class="cs__item">
+            <summary>
+              <span class="cs__n tnum" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{c.name}</h3>
+              <span class="cs__icon" aria-hidden="true"></span>
+              <span class="cs__line">{c.line}</span>
+            </summary>
+            <div class="cs__body">
+              <p>{c.more}</p>
+              <a class="btn btn--line cs__btn" href={school.phoneHref}><PhoneIcon />Запитати про курс</a>
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cs { list-style: none; margin: 0; padding: 0; border-top: var(--stroke) solid var(--c-ink); }
+  .cs li { border-bottom: 1px solid var(--c-rule); }
+  .cs summary {
+    list-style: none; cursor: pointer;
+    display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 2.75rem; gap: var(--s-2); align-items: center;
+    padding: var(--s-3) 0; border-radius: var(--radius);
+  }
+  .cs summary::-webkit-details-marker { display: none; }
+  .cs__n { font: italic 500 var(--fs-md)/1 var(--font-display); color: var(--c-muted); transition: color var(--dur-fast) var(--ease-out); }
+  .cs summary h3 { font-size: var(--fs-lg); }
+  .cs__line { grid-column: 2 / 3; grid-row: 2; color: var(--c-muted); margin-top: -.6rem; }
+  .cs__icon {
+    position: relative; width: 2.75rem; height: 2.75rem; border: var(--stroke) solid var(--c-ink); border-radius: 50%;
+    transition: background-color var(--dur-fast) var(--ease-out), transform 250ms var(--ease-out);
+  }
+  .cs__icon::before, .cs__icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: var(--stroke); background: var(--c-ink); transform: translate(-50%, -50%); }
+  .cs__icon::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform 250ms var(--ease-out); }
+  .cs summary:hover .cs__n, .cs__item[open] .cs__n { color: var(--c-margin); }
+  .cs summary:hover .cs__icon { background: var(--c-paper); }
+  .cs__item[open] .cs__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+
+  .cs__body { padding: 0 0 var(--s-4) calc(2.5rem + var(--s-2)); display: grid; gap: var(--s-3); justify-items: start; }
+  .cs__body p { max-width: 38em; }
+  .cs__item[open] .cs__body { animation: cs-open 250ms var(--ease-out); }
+  @keyframes cs-open { from { opacity: 0; transform: translateY(6px); } }
+
+  @media (min-width: 768px) {
+    .cs summary { grid-template-columns: 3.5rem minmax(0, 5fr) minmax(0, 6fr) 2.75rem; gap: var(--s-4); padding: var(--s-3) 0; }
+    .cs summary h3 { font-size: var(--fs-xl); }
+    .cs__line { grid-column: 3; grid-row: 1; margin-top: 0; }
+    .cs__icon { grid-column: 4; grid-row: 1; }
+    .cs__body { padding-left: calc(3.5rem + var(--s-4)); grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--s-4); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cs__item[open] .cs__body { animation: none; }
+    .cs__icon, .cs__icon::after, .cs__n { transition: none; }
+  }
+</style>

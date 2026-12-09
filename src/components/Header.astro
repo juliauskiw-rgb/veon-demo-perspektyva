@@ -1,0 +1,131 @@
+---
+import { school, nav } from "../data/school";
+import Logo from "./Logo.astro";
+import PhoneIcon from "./PhoneIcon.astro";
+---
+<header class="hdr" data-rec="R-002">
+  <div class="container hdr__in">
+    <a class="hdr__brand" href="#hero" aria-label="Школа «Перспектива» — на початок сторінки">
+      <Logo size={52} eager />
+      <span class="hdr__name">
+        <span class="hdr__title">Перспектива</span>
+        <span class="hdr__sub">приватна школа · Львів</span>
+      </span>
+    </a>
+
+    <nav class="hdr__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="hdr__act">
+      <a class="hdr__phone tnum" href={school.phoneHref}>{school.phone}</a>
+      <a class="btn btn--primary hdr__cta" href={school.phoneHref}>Записатися</a>
+    </div>
+
+    <details class="hdr__menu">
+      <summary>
+        <span class="hdr__burger" aria-hidden="true"><i></i><i></i></span>
+        Меню
+      </summary>
+      <div class="hdr__panel">
+        <ul>
+          {nav.map((n, i) => <li><a href={n.href}><span class="tnum">{String(i + 1).padStart(2, "0")}</span>{n.label}</a></li>)}
+        </ul>
+        <a class="hdr__panel-phone tnum" href={school.phoneHref}>{school.phone}</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<div class="bar" data-rec="R-002">
+  <a class="btn btn--primary" href={school.phoneHref}><PhoneIcon />Подзвонити</a>
+  <a class="btn btn--line" href="#admission">Записатися</a>
+</div>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--c-paper);
+    border-bottom: 1px solid var(--c-rule);
+  }
+  .hdr__in { display: flex; align-items: center; gap: var(--s-3); height: var(--header-h); }
+  .hdr__brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--c-ink); margin-right: auto; border-radius: var(--radius); }
+  .hdr__brand :global(img) { width: 44px; height: 44px; }
+  .hdr__name { display: grid; line-height: 1.1; }
+  .hdr__title { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-md); }
+  .hdr__sub { font-size: .8125rem; color: var(--c-muted); }
+
+  .hdr__nav, .hdr__act { display: none; }
+
+  /* mobile menu (works without JS: <details>) */
+  .hdr__menu { position: static; }
+  .hdr__menu summary {
+    list-style: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: .55rem;
+    min-height: 44px; padding: 0 .9rem;
+    border: var(--stroke) solid var(--c-ink); border-radius: var(--radius);
+    font-weight: 600; font-size: var(--fs-sm);
+  }
+  .hdr__menu summary::-webkit-details-marker { display: none; }
+  .hdr__burger { display: grid; gap: 4px; width: 16px; }
+  .hdr__burger i { display: block; height: var(--stroke); background: currentColor; transition: transform var(--dur-fast) var(--ease-out); }
+  .hdr__menu[open] .hdr__burger i:first-child { transform: translateY(2.75px) rotate(45deg); }
+  .hdr__menu[open] .hdr__burger i:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+  .hdr__panel {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--c-paper); border-bottom: 1px solid var(--c-rule-strong);
+    padding: var(--s-1) var(--space) var(--s-3);
+    max-height: calc(100dvh - var(--header-h)); overflow-y: auto;
+  }
+  .hdr__panel ul { list-style: none; margin: 0; padding: 0; }
+  .hdr__panel li + li { border-top: 1px solid var(--c-rule); }
+  .hdr__panel ul a {
+    display: flex; align-items: baseline; gap: 1rem; min-height: 52px; padding: .8rem 0;
+    font-family: var(--font-display); font-weight: 800; font-size: var(--fs-lg); line-height: 1.1;
+    color: var(--c-ink); text-decoration: none;
+  }
+  .hdr__panel ul a span { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 500; color: var(--c-margin); }
+  .hdr__panel-phone { display: inline-block; white-space: nowrap; margin-top: var(--s-2); font-weight: 600; color: var(--c-primary); font-size: var(--fs-md); }
+
+  @media (min-width: 640px) {
+    .hdr__act { display: flex; align-items: center; gap: var(--s-3); }
+    .hdr__phone { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .hdr__menu { display: none; }
+    .hdr__brand :global(img) { width: 52px; height: 52px; }
+    .hdr__nav { display: block; }
+    .hdr__nav ul { display: flex; gap: clamp(1rem, 1.6vw, 1.75rem); list-style: none; margin: 0; padding: 0; }
+    .hdr__nav a {
+      position: relative; display: inline-block; padding: .5rem 0;
+      font-size: var(--fs-sm); font-weight: 500; color: var(--c-ink); text-decoration: none;
+    }
+    .hdr__nav a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: .2rem; height: var(--stroke);
+      background: var(--c-margin); transform: scaleX(0); transform-origin: left;
+      transition: transform 200ms var(--ease-out);
+    }
+    .hdr__nav a:hover::after, .hdr__nav a:focus-visible::after { transform: scaleX(1); }
+  }
+  @media (min-width: 1200px) {
+    .hdr__phone { display: inline; font-weight: 600; font-size: var(--fs-sm); color: var(--c-ink); text-decoration: none; }
+    .hdr__phone:hover { color: var(--c-primary); text-decoration: underline; text-underline-offset: .2em; }
+  }
+
+  /* mobile bottom action bar */
+  .bar {
+    position: fixed; z-index: 60; left: 0; right: 0; bottom: 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: .5rem;
+    padding: .375rem .5rem calc(.375rem + env(safe-area-inset-bottom, 0px));
+    background: var(--c-paper); border-top: 1px solid var(--c-rule-strong);
+  }
+  .bar .btn { min-height: 44px; padding: 0 .75rem; }
+  .bar .btn--line { background: var(--c-paper); }
+  .bar .btn--line:hover { background: var(--c-ink); }
+  @media (min-width: 1024px) { .bar { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hdr__burger i, .hdr__nav a::after { transition: none; }
+  }
+</style>

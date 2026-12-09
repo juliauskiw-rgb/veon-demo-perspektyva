@@ -1,0 +1,52 @@
+---
+import { steps, school, futureNote } from "../data/school";
+import FutureLink from "./FutureLink.astro";
+import PhoneIcon from "./PhoneIcon.astro";
+---
+<section id="admission" class="section" data-rec="R-006">
+  <div class="container sheet">
+    <p class="margin-note" aria-hidden="true"><b>05</b>Вступ</p>
+    <div class="section-head">
+      <h2>Як вступити</h2>
+      <p class="lead">Чотири кроки від першого дзвінка до рішення. Пробне заняття — безкоштовне.</p>
+    </div>
+    <ol class="st">
+      {steps.map((s, i) => (
+        <li class:list={["st__item", { "st__item--free": i === 2 }]}>
+          <span class="st__n tnum" aria-hidden="true">{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="st__foot">
+      <a class="btn btn--primary btn--lg" href={school.phoneHref}><PhoneIcon />Записатися на знайомство</a>
+      <p class="st__price">Вартість навчання розповімо під час дзвінка. <span class="st__later">Детальніше: <FutureLink note={futureNote}>Вартість навчання</FutureLink></span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .st { list-style: none; margin: 0; padding: 0; display: grid; border-top: var(--stroke) solid var(--c-ink); counter-reset: none; }
+  .st__item { display: grid; grid-template-columns: 3rem 1fr; column-gap: var(--s-2); row-gap: .35rem; padding: var(--s-3) 0; border-bottom: 1px solid var(--c-rule); }
+  .st__n { grid-row: span 2; font: 600 var(--fs-xl)/1 var(--font-body); color: var(--c-ink); }
+  .st__item h3 { font-size: var(--fs-lg); }
+  .st__item p { color: var(--c-muted); }
+  .st__item--free .st__n { color: var(--c-margin); }
+  .st__foot { margin-top: var(--s-4); display: grid; gap: var(--s-3); justify-items: start; }
+  .btn--lg { min-height: 54px; }
+  .st__price { color: var(--c-muted); max-width: 36em; }
+  .st__later { display: inline-block; }
+
+  @media (min-width: 900px) {
+    .st { grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: none; }
+    .st__item {
+      grid-template-columns: 1fr; padding: var(--s-3) var(--s-3) var(--s-3) 0; border-bottom: none;
+      border-top: var(--stroke) solid var(--c-ink); align-content: start; row-gap: .6rem;
+    }
+    .st__item + .st__item { padding-left: var(--s-3); border-left: 1px solid var(--c-rule); }
+    .st__n { grid-row: auto; font-size: var(--fs-2xl); margin-bottom: var(--s-2); }
+    .st__item--free { border-top-color: var(--c-margin); }
+    .st__foot { grid-template-columns: auto 1fr; align-items: center; column-gap: var(--s-4); }
+  }
+</style>

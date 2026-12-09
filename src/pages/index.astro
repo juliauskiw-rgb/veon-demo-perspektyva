@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Stages from "../components/Stages.astro";
+import Day from "../components/Day.astro";
+import Approach from "../components/Approach.astro";
+import Courses from "../components/Courses.astro";
+import Admission from "../components/Admission.astro";
+import Faq from "../components/Faq.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { school, faq } from "../data/school";
+
+const title = "Приватна школа повного дня у Львові | Школа «Перспектива»";
+const description = "Приватна школа повного дня у Львові з 2001 року: класи по 10–15 учнів, 9:00–18:00, харчування, гуртки, атестат державного зразка. Безкоштовне пробне заняття.";
+
+const schoolLd = {
+  "@context": "https://schema.org",
+  "@type": "School",
+  name: school.name,
+  alternateName: school.legalName,
+  foundingDate: String(school.founded),
+  telephone: "+380673406834",
+  email: school.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Юрія Липи, 33",
+    addressLocality: "Львів",
+    addressCountry: "UA",
+  },
+  sameAs: [school.instagram, school.facebook],
+};
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" data-rec="R-013" set:html={JSON.stringify(schoolLd)} />
+    <script type="application/ld+json" data-rec="R-007,R-013" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Stages />
+  <Day />
+  <Approach />
+  <Courses />
+  <Admission />
+  <Faq />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>
+
+<script>
+  // Close the mobile menu after jumping to a section.
+  const menu = document.querySelector<HTMLDetailsElement>(".hdr__menu");
+  menu?.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a")) menu.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu?.open) { menu.open = false; menu.querySelector("summary")?.focus(); }
+  });
+</script>

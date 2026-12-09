@@ -1,0 +1,41 @@
+---
+import { approach } from "../data/school";
+---
+<section id="approach" class="section">
+  <div class="container sheet">
+    <p class="margin-note" aria-hidden="true"><b>03</b>Школа</p>
+    <div class="section-head">
+      <h2>Чим відрізняється «Перспектива»</h2>
+      <p class="lead">Шість речей, які батьки можуть перевірити самі, коли прийдуть знайомитися.</p>
+    </div>
+    <ol class="ap">
+      {approach.map((a, i) => (
+        <li class="ap__item">
+          <span class="ap__n tnum" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .ap { list-style: none; margin: 0; padding: 0; display: grid; border-top: var(--stroke) solid var(--c-ink); }
+  .ap__item { position: relative; display: grid; grid-template-columns: 2.75rem 1fr; gap: var(--s-2); padding: var(--s-3) 0; border-bottom: 1px solid var(--c-rule); }
+  .ap__n { font: italic 500 var(--fs-lg)/1 var(--font-display); color: var(--c-margin); padding-top: .1rem; }
+  .ap__item h3 { font-size: var(--fs-lg); }
+  .ap__item p { margin-top: .4rem; color: var(--c-muted); max-width: 30em; }
+  .ap__item::after {
+    content: ""; position: absolute; left: 0; bottom: -1px; height: var(--stroke); width: 100%;
+    background: var(--c-margin); transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--ease-out);
+  }
+  .ap__item:hover::after, .ap__item:active::after { transform: scaleX(1); }
+  @media (min-width: 768px) {
+    .ap { grid-template-columns: 1fr 1fr; column-gap: var(--s-5); }
+    .ap__item { padding: var(--s-4) 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ap__item::after { transition: none; } }
+</style>

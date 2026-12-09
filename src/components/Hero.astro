@@ -1,0 +1,97 @@
+---
+import { school } from "../data/school";
+import ClassPlan from "./ClassPlan.astro";
+import PhoneIcon from "./PhoneIcon.astro";
+
+const facts = [
+  { k: "У класі", v: "10–15 учнів" },
+  { k: "Шкільний день", v: "9:00–18:00" },
+  { k: "Ступені", v: "Молодша, середня та старша школа" },
+  { k: "Працюємо", v: "з 2001 року" },
+];
+---
+<section id="hero" class="hero" data-rec="R-001">
+  <div class="container sheet">
+    <div class="hero__grid">
+      <div class="hero__text">
+        <h1>Приватна школа повного дня у&nbsp;Львові</h1>
+        <p class="hero__sub">Малі класи по 10–15 учнів, уроки, обід, прогулянка, домашні завдання і гуртки — з&nbsp;9:00 до&nbsp;18:00 в одній школі на Юрія Липи,&nbsp;33.</p>
+
+
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" href={school.phoneHref}><PhoneIcon />Записатися на знайомство</a>
+          <a class="btn btn--line btn--lg" href="#admission">Як вступити</a>
+        </div>
+        <p class="hero__phone">або телефонуйте: <a class="link tnum" href={school.phoneHref}>{school.phone}</a></p>
+
+        <dl class="facts">
+          {facts.map((f) => (
+            <div class="facts__row">
+              <dt>{f.k}</dt>
+              <dd class="tnum">{f.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <figure class="hero__plan">
+        <div class="hero__sheet">
+          <ClassPlan variant="portrait" class="hero__svg hero__svg--portrait" />
+          <ClassPlan variant="strip" class="hero__svg hero__svg--strip" />
+        </div>
+        <figcaption class="hero__note">10–15 учнів — учитель бачить кожного</figcaption>
+      </figure>
+    </div>
+
+    <p class="hero__trust">Навчання за державним стандартом <span aria-hidden="true">·</span> атестат державного зразка</p>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: var(--s-4); }
+  .hero h1 { text-wrap: balance; }
+  .hero__grid { display: grid; gap: var(--s-4); }
+  .hero h1 { font-size: var(--fs-h1); line-height: 1.02; letter-spacing: -0.02em; max-width: 13.5ch; }
+  .hero__sub { margin-top: var(--s-3); font-size: var(--fs-md); line-height: 1.45; color: var(--c-muted); max-width: 34em; }
+
+  .facts { margin: var(--s-4) 0 0; display: grid; border-top: var(--stroke) solid var(--c-ink); }
+  .facts__row { display: grid; grid-template-columns: 8.5rem 1fr; gap: var(--s-2); align-items: baseline; padding: .7rem 0; border-bottom: 1px solid var(--c-rule); }
+  .facts dt { font-size: var(--fs-sm); color: var(--c-muted); }
+  .facts dd { margin: 0; font-weight: 600; font-size: var(--fs-base); line-height: 1.3; }
+
+  .hero__cta { display: grid; gap: .75rem; margin-top: var(--s-3); }
+  .btn--lg { min-height: 54px; font-size: var(--fs-base); }
+  .hero__phone { margin-top: var(--s-2); font-size: var(--fs-sm); color: var(--c-muted); }
+
+  .hero__plan { margin: 0; }
+  .hero__sheet { background: var(--c-sheet); border: 1px solid var(--c-rule); padding: var(--s-1); }
+  :global(.hero__svg--portrait) { display: none; }
+  .hero__note {
+    display: flex; align-items: center; gap: .6rem; margin-top: .75rem;
+    font: italic 500 var(--fs-md)/1.25 var(--font-display); color: var(--c-margin);
+  }
+  .hero__note::before { content: ""; width: 1.5rem; height: var(--stroke); background: currentColor; flex: none; }
+
+  .hero__trust {
+    margin-top: var(--s-4); padding-top: var(--s-2); border-top: 1px solid var(--c-rule);
+    font-size: var(--fs-sm); color: var(--c-muted); letter-spacing: .01em;
+  }
+
+  @media (min-width: 640px) {
+    .hero__cta { display: flex; flex-wrap: wrap; }
+    .facts { grid-template-columns: 1fr 1fr; column-gap: var(--s-4); }
+    .facts__row { grid-template-columns: 1fr; gap: .2rem; padding: .8rem 0; align-content: start; }
+    .facts dd { font-size: var(--fs-md); }
+  }
+  @media (min-width: 1024px) {
+    .hero { padding-top: var(--s-4); }
+    .hero__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-5); align-items: start; }
+    :global(.hero__svg--portrait) { display: block; }
+    :global(.hero__svg--strip) { display: none; }
+    .hero__sheet { padding: var(--s-2); }
+    .hero__plan { margin-top: .5rem; }
+    .hero__note { margin-left: calc(-1 * var(--s-4)); }
+    .hero__note::before { width: calc(var(--s-4) - .6rem); }
+    .hero__trust { margin-top: var(--s-5); }
+  }
+</style>
